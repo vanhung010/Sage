@@ -1,21 +1,69 @@
-import { Navigate, type RouteObject } from "react-router-dom";
-import { StaffLayout } from "../../components/layout/ManagementLayout";
-import { AdminDishesPage } from "../../pages/admin/Dishes/AdminDishesPage";
+import {
+  Navigate,
+  type RouteObject,
+} from "react-router-dom";
+
+import {
+  StaffLayout,
+} from "../../components/layout/ManagementLayout";
+
+import {
+  AdminDishesPage,
+} from "../../pages/admin/Dishes/AdminDishesPage";
+
+import {
+  AdminCategoriesPage,
+} from "../../pages/admin/Categories/AdminCategoriesPage";
+
+import {
+  AdminTagsPage,
+} from "../../pages/admin/Tags/AdminTagsPage";
+
 import { RoleRoute } from "../guards/RoleRoute";
 
 export const adminRoutes: RouteObject[] = [
   {
     path: "/admin",
-    element: <RoleRoute allowedRoles={["ADMIN"]} />,
+
+    element: (
+      <RoleRoute allowedRoles={["ADMIN"]} />
+    ),
+
     children: [
       {
         element: <StaffLayout ordersEnabled />,
+
         children: [
-          { index: true, element: <Navigate to="menu" replace /> },
+          {
+            index: true,
+            element: <Navigate to="menu" replace />,
+          },
+
+          // Món ăn
           {
             path: "menu",
             element: <AdminDishesPage />,
-            handle: { breadcrumb: "Thực đơn" },
+            handle: {
+              breadcrumb: "Thực đơn",
+            },
+          },
+
+          // Danh mục
+          {
+            path: "menu/categories",
+            element: <AdminCategoriesPage />,
+            handle: {
+              breadcrumb: "Thực đơn",
+            },
+          },
+
+          // Nhãn món
+          {
+            path: "menu/tags",
+            element: <AdminTagsPage />,
+            handle: {
+              breadcrumb: "Thực đơn",
+            },
           },
         ],
       },

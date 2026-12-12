@@ -118,7 +118,7 @@ public class ReservationAutoStatusTransaction {
                         reservation.getId()
                 )
         ));
-        
+
     }
 
     private void writeLog(Reservation reservation,

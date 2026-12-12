@@ -1,0 +1,67 @@
+.category-dialog {
+  box-sizing: border-box;
+
+  width: min(520px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+
+  margin: auto;
+  padding: 24px;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-modal);
+
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+
+  font-size: 14px;
+  line-height: 20px;
+
+  overflow-wrap: anywhere;
+}
+
+/* Lớp phủ phía sau modal */
+.category-dialog::backdrop {
+  background: var(--color-overlay);
+}
+
+/* Bố cục form */
+.category-dialog form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  gap: 20px;
+}
+
+/* Thông báo lỗi */
+.category-dialog p[role="alert"] {
+  color: var(--color-error);
+}
+
+/* Khu vực nút hành động */
+.category-dialog footer {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  padding-top: 16px;
+
+  border-top: 1px solid var(--color-border);
+}
+
+.category-dialog footer button {
+  width: 148px;
+}
+
+/* Responsive */
+@media (max-width: 420px) {
+  .category-dialog {
+    padding: 16px;
+  }
+
+  .category-dialog footer button {
+    flex: 1 1 120px;
+
+    padding-inline: 8px;
+  }
+}

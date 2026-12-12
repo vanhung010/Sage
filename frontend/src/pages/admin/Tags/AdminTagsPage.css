@@ -1,0 +1,15 @@
+/* Dành phần chiều rộng còn lại cho tên nhãn */
+.admin-tags .sage-data-table__table col:first-child {
+  width: auto !important;
+}
+
+.admin-tags .sage-data-table__table col:last-child {
+  width: clamp(108px, 14vw, 200px) !important;
+}
+
+/* Icon đóng dialog theo Figma */
+.admin-tags
+.app-feedback-modal__header
+.sage-icon-button img {
+  content: url("./close.svg");
+}

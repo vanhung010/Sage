@@ -5,7 +5,7 @@ import { getApiError } from "../../../api/error";
 import { AppFeedbackModal } from "../../../components/ui/AppFeedbackModal";
 import { Badge, type BadgeVariant } from "../../../components/ui/Badge";
 import { Button } from "../../../components/ui/Button";
-import { DataTable, DataTableText, type DataTableColumn } from "../../../components/ui/DataTable";
+import { DataTable, type DataTableColumn } from "../../../components/ui/DataTable";
 import { FilterToolbar } from "../../../components/ui/FilterToolbar";
 import { FormField } from "../../../components/ui/FormField";
 import { IconButton } from "../../../components/ui/IconButton";
@@ -15,7 +15,7 @@ import type { PageResponse } from "../../../types/api";
 import type { DishStatus } from "../../../types/menu";
 import { DishEditor } from "./DishEditor.tsx";
 import "./AdminDishesPage.css";
-
+import { AdminMenuTabs } from "../AdminMenuTabs";
 const PAGE_SIZE = 5;
 const price = new Intl.NumberFormat("vi-VN");
 
@@ -240,11 +240,7 @@ export function AdminDishesPage() {
           </Button>
         </header>
 
-        <nav className="admin-dishes__tabs" aria-label="Quản lý thực đơn">
-          <span aria-current="page">Món ăn</span>
-          <button type="button" disabled>Danh mục</button>
-          <button type="button" disabled>Nhãn món</button>
-        </nav>
+      <AdminMenuTabs />
 
         {categoryError && (
           <p role="alert">

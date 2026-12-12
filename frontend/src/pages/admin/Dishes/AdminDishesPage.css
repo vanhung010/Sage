@@ -33,6 +33,7 @@
   background: none;
   font: inherit;
   color: var(--color-text-secondary);
+  text-decoration: none;
 }
 .admin-dishes__tabs [aria-current] { color: var(--color-primary); }
 .admin-dishes__tabs [aria-current]::after {
