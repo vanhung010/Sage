@@ -77,7 +77,7 @@ const administration: ManagementNavigationGroup = {
       label: "Bàn và khu vực",
       to: "/admin/tables",
       icon: Table2,
-      enabled: false,
+      enabled: true,
     },
     {
       id: "accounts",

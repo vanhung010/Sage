@@ -28,7 +28,59 @@ public class AdminRestaurantTableService {
     private final AreaRepository areaRepository;
 
     public List<AdminRestaurantTableResponse> listTables() {
-        return restaurantTableRepository.findAllByOrderByArea_NameAscCodeAsc()
+        return restaurantTableRepository
+                .findAllByOrderByArea_NameAscCodeAsc()
+                .stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    public List<AdminRestaurantTableResponse> listTables(
+            String code,
+            Long areaId,
+            Boolean active,
+            Short partySize
+    ) {
+        // Chuẩn hóa từ khóa tìm kiếm.
+        String keyword = code == null ? "" : code.trim();
+
+        // Kiểm tra độ dài mã bàn.
+        if (keyword.length() > TABLE_CODE_MAX_LENGTH) {
+            throw new BusinessException(
+                    HttpStatus.BAD_REQUEST,
+                    "INVALID_TABLE_CODE",
+                    "Mã bàn tìm kiếm tối đa 20 ký tự."
+            );
+        }
+
+        // Kiểm tra ID khu vực.
+        if (areaId != null && areaId <= 0) {
+            throw new BusinessException(
+                    HttpStatus.BAD_REQUEST,
+                    "INVALID_AREA_ID",
+                    "ID khu vực phải lớn hơn 0."
+            );
+        }
+
+        // Kiểm tra số lượng khách.
+        if (partySize != null && partySize <= 0) {
+            throw new BusinessException(
+                    HttpStatus.BAD_REQUEST,
+                    "INVALID_PARTY_SIZE",
+                    "Số lượng khách phải lớn hơn 0."
+            );
+        }
+
+        // Không truyền bộ lọc thì sử dụng phương thức cũ.
+        if (keyword.isEmpty()
+                && areaId == null
+                && active == null
+                && partySize == null) {
+            return listTables();
+        }
+
+        return restaurantTableRepository
+                .findAdminTables(keyword, areaId, active, partySize)
                 .stream()
                 .map(this::toResponse)
                 .toList();
@@ -88,6 +140,55 @@ public class AdminRestaurantTableService {
         RestaurantTable table = findTableForUpdate(id);
         table.setActive(false);
         return toResponse(save(table));
+    }
+
+
+    @Transactional
+    public AdminRestaurantTableResponse activateTable(Long id) {
+
+        // Khóa bản ghi bàn để tránh cập nhật đồng thời.
+        RestaurantTable table = findTableForUpdate(id);
+
+        // Nếu bàn đã hoạt động thì trả về trạng thái hiện tại.
+        if (table.isActive()) {
+            return toResponse(table);
+        }
+
+
+
+        if (!table.getArea().isActive()) {
+            throw new BusinessException(
+                    HttpStatus.CONFLICT,
+                    "AREA_INACTIVE",
+                    "Không thể kích hoạt bàn thuộc khu vực đã ngừng hoạt động."
+            );
+        }
+
+        table.setActive(true);
+
+        return toResponse(save(table));
+    }
+
+    // Lấy chi tiết một bàn.
+    public AdminRestaurantTableResponse getTableDetail(Long id) {
+
+        // Kiểm tra ID hợp lệ.
+        if (id == null || id <= 0) {
+            throw new BusinessException(
+                    HttpStatus.BAD_REQUEST,
+                    "INVALID_TABLE_ID",
+                    "ID bàn phải lớn hơn 0."
+            );
+        }
+
+        // Tìm bàn và chuyển sang DTO trả về.
+        return restaurantTableRepository.findDetailById(id)
+                .map(this::toResponse)
+                .orElseThrow(() -> new BusinessException(
+                        HttpStatus.NOT_FOUND,
+                        "TABLE_NOT_FOUND",
+                        "Bàn không tồn tại."
+                ));
     }
 
     private RestaurantTable findTableForUpdate(Long id) {

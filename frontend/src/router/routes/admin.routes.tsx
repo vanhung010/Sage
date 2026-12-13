@@ -19,6 +19,10 @@ import {
   AdminTagsPage,
 } from "../../pages/admin/Tags/AdminTagsPage";
 
+import {
+  AdminTablesPage,
+} from "../../pages/admin/Tables/AdminTablesPage";
+
 import { RoleRoute } from "../guards/RoleRoute";
 
 export const adminRoutes: RouteObject[] = [
@@ -64,6 +68,54 @@ export const adminRoutes: RouteObject[] = [
             handle: {
               breadcrumb: "Thực đơn",
             },
+          },
+          // Quản lý bàn và khu vực.
+          {
+            path: "tables",
+
+            handle: {
+              breadcrumb: "Bàn và khu vực",
+            },
+
+            children: [
+              {
+                index: true,
+
+                element: <AdminTablesPage />,
+              },
+
+              {
+                path: "areas",
+
+                element: (
+                  <AdminTablesPage mode="areas" />
+                ),
+              },
+
+              {
+                path: "new",
+
+                element: (
+                  <AdminTablesPage mode="new" />
+                ),
+              },
+
+              {
+                path: ":id",
+
+                element: (
+                  <AdminTablesPage mode="detail" />
+                ),
+              },
+
+              {
+                path: ":id/edit",
+
+                element: (
+                  <AdminTablesPage mode="edit" />
+                ),
+              },
+            ],
           },
         ],
       },

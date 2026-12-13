@@ -1,7 +1,9 @@
 import { DataTableCell } from "./DataTableCell";
 import { DataTableCheckbox } from "./DataTableCheckbox";
 
-import type { DataTableColumn } from "./DataTable.types";
+import type {
+  DataTableColumn,
+} from "./DataTable.types";
 
 interface DataTableRowProps<T> {
   row: T;
@@ -9,8 +11,11 @@ interface DataTableRowProps<T> {
 
   columns: readonly DataTableColumn<T>[];
 
+  onRowClick?: (row: T) => void;
+
   selected?: boolean;
   selectionLabel?: string;
+
   onSelect?: (checked: boolean) => void;
 }
 
@@ -18,6 +23,7 @@ export function DataTableRow<T>({
   row,
   index,
   columns,
+  onRowClick,
   selected = false,
   selectionLabel = "Chọn hàng",
   onSelect,
@@ -25,7 +31,25 @@ export function DataTableRow<T>({
   return (
     <tr
       className="sage-data-table__row"
+
       data-selected={selected || undefined}
+
+      onClick={
+        onRowClick &&
+        ((event) => {
+          // Bỏ qua những phần tử có sự kiện riêng.
+          if (
+            event.target instanceof Element &&
+            event.target.closest(
+              "button,a,input,select,textarea,label,[role=button]"
+            )
+          ) {
+            return;
+          }
+
+          onRowClick(row);
+        })
+      }
     >
       {onSelect && (
         <DataTableCell

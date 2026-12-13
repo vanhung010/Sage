@@ -16,6 +16,7 @@ export function DataTable<T>({
   data,
   getRowKey,
   caption,
+  onRowClick,
   loading = false,
   loadingRows = 7,
   error,
@@ -167,6 +168,7 @@ export function DataTable<T>({
                     row={row}
                     index={index}
                     columns={columns}
+                     onRowClick={onRowClick}
                     selected={selection?.selectedKeys.has(key)}
                     selectionLabel={selection?.getLabel(row)}
                     onSelect={

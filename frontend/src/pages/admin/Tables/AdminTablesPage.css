@@ -1,0 +1,234 @@
+.at-page,
+.at-form,
+.at-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  gap: var(--space-6);
+
+  min-width: 0;
+
+  color: var(--color-text-primary);
+
+  overflow-wrap: anywhere;
+}
+
+.at-page h1,
+.at-page h2 {
+  margin: 0;
+
+  font-size: 24px;
+  line-height: 32px;
+}
+
+.at-page p {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+}
+
+.at-page header p {
+  margin-top: 8px;
+}
+
+.at-page > .sage-button,
+.at-card > .sage-badge {
+  justify-self: start;
+}
+
+/* Header và hàng thao tác */
+
+.at-line,
+.at-actions,
+.at-tabs {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+}
+
+.at-line {
+  justify-content: space-between;
+}
+
+/* Tab bàn và khu vực */
+
+.at-tabs a {
+  display: grid;
+  place-items: center;
+
+  width: 136px;
+  min-height: 40px;
+
+  color: var(--color-text-secondary);
+
+  text-decoration: none;
+}
+
+.at-tabs [aria-current] {
+  color: var(--color-primary);
+
+  box-shadow: inset 0 -2px currentColor;
+}
+
+/* Bộ lọc */
+
+.at-page .sage-filter-toolbar__field--grow {
+  flex: 1 1 180px;
+}
+
+.at-page .sage-filter-toolbar__apply {
+  flex-basis: 100px;
+}
+
+/* DataTable */
+
+.at-desktop .sage-data-table__cell {
+  height: 80px;
+}
+
+.at-desktop .sage-data-table__row,
+.at-mobile article {
+  cursor: pointer;
+}
+
+.at-code {
+  color: inherit;
+
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.at-code:hover,
+.at-code:focus-visible {
+  color: var(--color-primary);
+
+  text-decoration: underline;
+}
+
+/* Giao diện chỉnh sửa */
+
+.at-grid,
+.at-pair,
+.at-card dl {
+  display: grid;
+
+  gap: 24px;
+
+  grid-template-columns:
+    minmax(0, 2fr)
+    minmax(290px, 1fr);
+
+  align-items: start;
+}
+
+.at-pair,
+.at-card dl {
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 16px;
+  margin: 0;
+}
+
+.at-card {
+  padding: 24px;
+
+  gap: 16px;
+
+  border: 1px solid var(--color-border);
+
+  border-radius: var(--radius-card);
+
+  background: var(--color-surface);
+}
+
+.at-card header {
+  padding-bottom: 16px;
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+.at-card dt {
+  color: var(--color-text-secondary);
+}
+
+.at-card dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Footer */
+
+.at-actions {
+  justify-content: flex-end;
+
+  border-top: 1px solid var(--color-border);
+
+  padding-top: 16px;
+}
+
+.at-actions .sage-button {
+  min-width: 140px;
+}
+
+/* Error */
+
+.at-page p[role="alert"] {
+  color: var(--color-error);
+}
+
+/* Responsive */
+
+.at-mobile {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .at-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .at-desktop {
+    display: none;
+  }
+
+  .at-mobile {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 16px;
+  }
+
+  .at-page > .at-line {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .at-card {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .at-page .sage-filter-toolbar__field,
+  .at-page .sage-filter-toolbar__apply {
+    flex: 1 1 100%;
+  }
+
+  .at-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .at-actions .sage-button {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .at-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

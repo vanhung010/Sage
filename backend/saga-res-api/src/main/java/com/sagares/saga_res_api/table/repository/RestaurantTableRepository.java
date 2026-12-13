@@ -46,6 +46,43 @@ public interface RestaurantTableRepository extends JpaRepository<RestaurantTable
             @Param("partySize") short partySize,
             @Param("areaId") Long areaId
     );
+
+
+    // Tìm kiếm và lọc danh sách bàn dành cho ADMIN.
+// JOIN FETCH để lấy thông tin khu vực cùng bàn, tránh N+1 query.
+    @Query("""
+    select t
+    from RestaurantTable t
+    join fetch t.area a
+    where (
+            :code = ''
+        or locate(lower(:code), lower(t.code)) > 0
+    )
+    and (
+        :areaId is null
+        or a.id = :areaId
+    )
+    and (
+        :active is null
+        or t.active = :active
+    )
+    and (
+        :partySize is null
+        or (
+            t.minCapacity <= :partySize
+            and t.maxCapacity >= :partySize
+        )
+    )
+    order by a.name asc, t.code asc, t.id asc
+    """)
+    List<RestaurantTable> findAdminTables(
+            @Param("code") String code,
+            @Param("areaId") Long areaId,
+            @Param("active") Boolean active,
+            @Param("partySize") Short partySize
+    );
+
+
     interface MoveTableOptionRow {
 
         Long getId();
@@ -164,5 +201,16 @@ public interface RestaurantTableRepository extends JpaRepository<RestaurantTable
         """)
     List<RestaurantTable> findForTimeline(
             @Param("areaId") Long areaId
+    );
+
+    // Lấy thông tin chi tiết bàn cùng khu vực.
+    @Query("""
+    select t
+    from RestaurantTable t
+    join fetch t.area
+    where t.id = :id
+    """)
+    Optional<RestaurantTable> findDetailById(
+            @Param("id") Long id
     );
 }

@@ -26,7 +26,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
-
+import org.springframework.web.bind.annotation.RequestParam;
 @RestController
 @RequestMapping("/api/admin/tables")
 @RequiredArgsConstructor
@@ -41,11 +41,59 @@ public class AdminRestaurantTableController {
     @GetMapping
     @Operation(
             summary = "List restaurant tables",
-            description = "Returns all tables, including inactive entries, ordered by area name and then table code. Access: ADMIN."
+            description = """
+                Returns restaurant tables with optional filters
+                by table code, area, active status and party size.
+                Results are ordered by area name and table code.
+                Access: ADMIN.
+                """
     )
-    @ApiResponse(responseCode = "200", description = "Restaurant tables returned", useReturnTypeSchema = true)
-    public List<AdminRestaurantTableResponse> getTables() {
-        return adminRestaurantTableService.listTables();
+    @ApiResponses({@ApiResponse(
+                    responseCode = "200",
+                    description = "Restaurant tables returned",
+                    useReturnTypeSchema = true
+            ),
+            @ApiResponse(
+                    responseCode = "400",
+                    description = "Invalid filter parameters",
+                    content = @Content(
+                            schema = @Schema(
+                                    implementation = ErrorResponse.class
+                            )
+                    )
+            )
+    })
+    public List<AdminRestaurantTableResponse> getTables(
+
+            @Parameter(
+                    description = "Search by table code",
+                    example = "T01"
+            )
+            @RequestParam(required = false) String code,
+            @Parameter(
+                    description = "Filter by area ID",
+                    example = "1"
+            )
+            @RequestParam(required = false) Long areaId,
+
+            @Parameter(
+                    description = "Filter by active status",
+                    example = "true"
+            )
+            @RequestParam(required = false) Boolean active,
+
+            @Parameter(
+                    description = "Filter by suitable party size",
+                    example = "4"
+            )
+            @RequestParam(required = false) Short partySize
+    ) {
+        return adminRestaurantTableService.listTables(
+                code,
+                areaId,
+                active,
+                partySize
+        );
     }
 
     @PostMapping
@@ -124,5 +172,107 @@ public class AdminRestaurantTableController {
             @Parameter(description = "ID of the table to deactivate.", example = "100", required = true)
             @PathVariable Long id) {
         return adminRestaurantTableService.deactivateTable(id);
+    }
+
+    @PatchMapping("/{id}/activate")
+    @Operation(
+            summary = "Activate a restaurant table",
+            description = """
+                Reactivates an inactive restaurant table.
+                The associated area must be active.
+                The table row is locked during the update.
+                Access: ADMIN.
+                """
+    )
+    @ApiResponses({
+            @ApiResponse(
+                    responseCode = "200",
+                    description = "Restaurant table activated",
+                    useReturnTypeSchema = true
+            ),
+            @ApiResponse(
+                    responseCode = "400",
+                    description = "Invalid table ID format",
+                    content = @Content(
+                            schema = @Schema(
+                                    implementation = ErrorResponse.class
+                            )
+                    )
+            ),
+            @ApiResponse(
+                    responseCode = "404",
+                    description = "Restaurant table not found",
+                    content = @Content(
+                            schema = @Schema(
+                                    implementation = ErrorResponse.class
+                            )
+                    )
+            ),
+            @ApiResponse(
+                    responseCode = "409",
+                    description = "The associated area is inactive",
+                    content = @Content(
+                            schema = @Schema(
+                                    implementation = ErrorResponse.class
+                            )
+                    )
+            )
+    })
+    public AdminRestaurantTableResponse activateTable(
+            @Parameter(
+                    description = "ID of the table to activate",
+                    example = "100",
+                    required = true
+            )
+            @PathVariable Long id
+    ) {
+        return adminRestaurantTableService.activateTable(id);
+    }
+
+    @GetMapping("/{id}")
+    @Operation(
+            summary = "Get restaurant table details",
+            description = """
+                Returns one active or inactive restaurant table
+                with its area and capacity range.
+                Access: ADMIN.
+                """
+    )
+    @ApiResponses({
+            @ApiResponse(
+                    responseCode = "200",
+                    description = "Restaurant table returned",
+                    useReturnTypeSchema = true
+            ),
+
+            @ApiResponse(
+                    responseCode = "400",
+                    description = "Invalid table ID",
+                    content = @Content(
+                            schema = @Schema(
+                                    implementation = ErrorResponse.class
+                            )
+                    )
+            ),
+
+            @ApiResponse(
+                    responseCode = "404",
+                    description = "Restaurant table not found",
+                    content = @Content(
+                            schema = @Schema(
+                                    implementation = ErrorResponse.class
+                            )
+                    )
+            )
+    })
+    public AdminRestaurantTableResponse getTableDetail(
+            @Parameter(
+                    description = "Restaurant table ID",
+                    example = "1",
+                    required = true
+            )
+            @PathVariable("id") Long id
+    ) {
+        return adminRestaurantTableService.getTableDetail(id);
     }
 }

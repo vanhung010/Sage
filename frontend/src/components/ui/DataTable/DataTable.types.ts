@@ -55,6 +55,7 @@ export interface DataTableProps<T> {
   data: readonly T[];
 
   getRowKey: (row: T) => DataTableRowKey;
+   onRowClick?: (row: T) => void;
 
   caption: string;
 
