@@ -24,8 +24,7 @@ import {
 import { getApiError } from "../../../api/error";
 
 import { Button } from "../../../components/ui/Button";
-import { Badge } from "../../../components/ui/Badge";
-import { DataTable } from "../../../components/ui/DataTable";
+import { AreaList } from "./AreaList";
 
 import {
   FeedbackAlert,
@@ -280,7 +279,56 @@ export function AdminTablesPage({
   // =========================
   // DANH SÁCH BÀN VÀ KHU VỰC
   // =========================
+  // =========================
+  // DANH SÁCH BÀN VÀ KHU VỰC
+  // =========================
 
+  // Thanh tab dùng chung cho hai giao diện.
+  const tabs = (
+    <nav
+      className="at-tabs"
+      aria-label="Bàn và khu vực"
+    >
+      <Link
+        to={listUrl}
+
+        aria-current={
+          isList ? "page" : undefined
+        }
+      >
+        Bàn
+      </Link>
+
+      <Link
+        to={base + "/areas" + search}
+
+        aria-current={
+          !isList ? "page" : undefined
+        }
+      >
+        Khu vực
+      </Link>
+    </nav>
+  );
+
+  // Giao diện quản lý khu vực.
+  if (mode === "areas") {
+    return (
+      <AreaList
+        areas={areas}
+
+        loading={loading}
+
+        error={error}
+
+        retry={retry}
+      >
+        {tabs}
+      </AreaList>
+    );
+  }
+
+  // Giao diện quản lý bàn.
   return (
     <section className="at-page">
       <header className="at-line">
@@ -293,128 +341,46 @@ export function AdminTablesPage({
           </p>
         </div>
 
-        {isList && (
-          <Button
-            leadingIcon={<Plus size={20} />}
+        <Button
+          leadingIcon={<Plus size={20} />}
 
-            onClick={() =>
-              navigate(base + "/new" + search)
-            }
-          >
-            Thêm bàn
-          </Button>
-        )}
+          onClick={() =>
+            navigate(base + "/new" + search)
+          }
+        >
+          Thêm bàn
+        </Button>
       </header>
 
-      {/* Thanh chuyển tab */}
-      <nav
-        className="at-tabs"
-        aria-label="Bàn và khu vực"
-      >
-        <Link
-          to={listUrl}
+      {tabs}
 
-          aria-current={
-            isList ? "page" : undefined
-          }
-        >
-          Bàn
-        </Link>
+      {notice && (
+        <FeedbackAlert
+          variant="success"
 
-        <Link
-          to={base + "/areas" + search}
+          title="Đã cập nhật danh sách bàn"
 
-          aria-current={
-            !isList ? "page" : undefined
-          }
-        >
-          Khu vực
-        </Link>
-      </nav>
-
-      {isList ? (
-        <>
-          {notice && (
-            <FeedbackAlert
-              variant="success"
-              title="Đã cập nhật danh sách bàn"
-              message={notice}
-            />
-          )}
-
-          <TableFilters
-            key={search}
-
-            areas={areas}
-            loading={loading}
-          />
-
-          <TableList
-            rows={rows}
-            error={error}
-            loading={loading}
-            retry={retry}
-          />
-        </>
-      ) : (
-        // Danh sách khu vực.
-        <DataTable<Area>
-          data={areas}
-
-          caption="Danh sách khu vực"
-
-          getRowKey={(area) => area.id}
-
-          loading={loading}
-          error={error}
-          onRetry={retry}
-
-          showPagination={false}
-
-          summary={`${areas.length} khu vực`}
-
-          emptyTitle="Chưa có khu vực"
-
-          columns={[
-            {
-              id: "name",
-              header: "Khu vực",
-              width: 160,
-
-              render: (area) => area.name,
-            },
-
-            {
-              id: "description",
-              header: "Mô tả",
-              width: 220,
-
-              render: (area) =>
-                area.description || "—",
-            },
-
-            {
-              id: "active",
-              header: "Trạng thái",
-              width: 170,
-
-              render: (area) => (
-                <Badge
-                  variant={
-                    area.active
-                      ? "active"
-                      : "inactive"
-                  }
-                >
-                  {area.active
-                    ? "Đang hoạt động"
-                    : "Ngừng dùng"}
-                </Badge>
-              ),
-            },
-          ]}
+          message={notice}
         />
       )}
+
+      <TableFilters
+        key={search}
+
+        areas={areas}
+
+        loading={loading}
+      />
+
+      <TableList
+        rows={rows}
+
+        error={error}
+
+        loading={loading}
+
+        retry={retry}
+      />
     </section>
   );
 }

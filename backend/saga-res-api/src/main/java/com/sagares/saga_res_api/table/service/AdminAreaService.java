@@ -79,6 +79,23 @@ public class AdminAreaService {
         return toResponse(save(area));
     }
 
+    // Kích hoạt lại khu vực
+    @Transactional
+    public AdminAreaResponse activateArea(Long id) {
+        // Tìm khu vực theo ID
+        Area area = findArea(id);
+
+        // Nếu khu vực đã hoạt động thì không cần cập nhật
+        if (area.isActive()) {
+            return toResponse(area);
+        }
+
+        // Kích hoạt lại khu vực
+        area.setActive(true);
+
+        return toResponse(save(area));
+    }
+
     private Area findArea(Long id) {
         return areaRepository.findById(id)
                 .orElseThrow(() -> new BusinessException(

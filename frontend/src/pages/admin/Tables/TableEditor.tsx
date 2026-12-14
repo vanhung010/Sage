@@ -16,7 +16,14 @@ import {
   type Area,
   type TableInput,
 } from "../../../api/admin-tables.api";
+import {
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
 
+import {
+  FeedbackAlert,
+} from "../../../components/ui/FeedbackAlert";
 import { getApiError } from "../../../api/error";
 
 import {
@@ -49,22 +56,42 @@ export function TableEditor({
   onEdit,
   onSaved,
 }: Props) {
-  // Dữ liệu biểu mẫu.
-  const [code, setCode] = useState(
-    table?.code ?? ""
-  );
+
+  const { state, search } = useLocation();
+
+const navigate = useNavigate();
+
+// Dữ liệu bàn đã nhập trước khi chuyển
+// sang giao diện quản lý khu vực.
+const draft: {
+  code: string;
+  min: string;
+  max: string;
+} | undefined = table
+  ? undefined
+  : state?.tableDraft;
+
+
+const [code, setCode] = useState(
+  table?.code ?? draft?.code ?? ""
+);
 
   const [areaId, setAreaId] = useState(
     String(table?.area.id ?? "")
   );
 
-  const [min, setMin] = useState(
-    String(table?.minCapacity ?? 1)
-  );
+ const [min, setMin] = useState(
+  String(
+    table?.minCapacity ?? draft?.min ?? 1
+  )
+);
 
-  const [max, setMax] = useState(
-    String(table?.maxCapacity ?? 4)
-  );
+
+const [max, setMax] = useState(
+  String(
+    table?.maxCapacity ?? draft?.max ?? 4
+  )
+);
 
   const [busy, setBusy] = useState(false);
 
@@ -272,6 +299,41 @@ export function TableEditor({
         Quay lại danh sách
       </Button>
 
+
+      {!table && !choices.length && (
+  <>
+    <div className="area-warning">
+      <FeedbackAlert
+        variant="info"
+
+        title="Chưa có khu vực đang hoạt động"
+
+        message="Hãy thêm hoặc kích hoạt lại khu vực trước khi tạo bàn. Thông tin đã nhập sẽ được giữ khi bạn chọn Quay lại thêm bàn."
+      />
+    </div>
+
+    <Button
+      type="button"
+
+      variant="outline"
+
+      onClick={() =>
+        navigate("/admin/tables/areas" + search, {
+          state: {
+            tableDraft: {
+              code,
+              min,
+              max,
+            },
+          },
+        })
+      }
+    >
+      Quản lý khu vực
+    </Button>
+  </>
+)}
+
       <form
         className="at-form"
         onSubmit={save}
@@ -338,7 +400,11 @@ export function TableEditor({
 
                     value={areaId}
 
-                    placeholder="Chọn khu vực"
+                    placeholder={
+                      choices.length
+                        ? "Chọn khu vực"
+                        : "Chưa có khu vực"
+                    }
 
                     disabled={busy || !choices.length}
 
@@ -357,13 +423,6 @@ export function TableEditor({
                     }))}
                   />
                 </FormField>
-
-                {!choices.length && (
-                  <p role="alert">
-                    Chưa có khu vực đang hoạt động để thêm bàn.
-                  </p>
-                )}
-
                 {/* Sức chứa */}
                 <div className="at-pair">
                   <FormField

@@ -1,0 +1,161 @@
+/* =========================
+   DANH SÁCH KHU VỰC
+   ========================= */
+
+.area-page > .at-line {
+  align-items: flex-start;
+}
+
+.area-page .at-tabs {
+  gap: var(--space-6);
+}
+
+.area-page > small {
+  color: var(--color-text-secondary);
+
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.area-table .sage-data-table__cell {
+  height: 80px;
+}
+
+.area-table .sage-data-table__cell:nth-child(2),
+.area-page .at-card p {
+  white-space: pre-line;
+}
+
+/* =========================
+   MODAL
+   ========================= */
+
+.area-dialog {
+  box-sizing: border-box;
+
+  margin: auto;
+
+  width: min(520px, 100vw - 32px);
+
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+
+  overflow: auto;
+  overscroll-behavior: contain;
+
+  padding: var(--space-6);
+
+  background: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+
+  border-radius: var(--radius-modal);
+
+  color: var(--color-text-primary);
+
+  font: 14px/20px var(--font-body, sans-serif);
+
+  overflow-wrap: anywhere;
+}
+
+.area-dialog::backdrop {
+  background: var(--color-overlay);
+}
+
+.area-dialog form {
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr);
+
+  gap: var(--space-5);
+}
+
+.area-dialog .sage-textarea {
+  height: 96px;
+}
+
+/* =========================
+   NÚT THAO TÁC
+   ========================= */
+
+.area-dialog footer,
+.area-buttons {
+  display: flex;
+
+  gap: var(--space-2);
+
+  justify-content: flex-end;
+}
+
+.area-dialog footer {
+  border-top: 1px solid var(--color-border);
+
+  padding-top: var(--space-4);
+}
+
+.area-buttons {
+  margin-left: auto;
+
+  width: min(304px, 100%);
+}
+
+.area-buttons .sage-button {
+  flex: 1;
+}
+
+/* =========================
+   THÔNG BÁO
+   ========================= */
+
+.area-page .area-error {
+  color: var(--color-error);
+}
+
+.area-confirm .area-confirm-close {
+  position: absolute;
+
+  top: var(--space-6);
+  right: var(--space-6);
+}
+
+.area-warning {
+  --color-info: var(--color-warning);
+  --color-info-bg: var(--color-warning-bg);
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 767px) {
+  .area-table {
+    display: none;
+  }
+
+  .area-page > .at-line {
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 640px) {
+  .area-confirm .area-confirm-close {
+    top: var(--space-4);
+    right: var(--space-4);
+  }
+}
+
+@media (max-width: 550px) {
+  .area-dialog {
+    padding: var(--space-4);
+  }
+
+  .area-dialog footer {
+    flex-direction: column;
+  }
+
+  .area-buttons {
+    width: 100%;
+
+    flex-wrap: wrap;
+  }
+}

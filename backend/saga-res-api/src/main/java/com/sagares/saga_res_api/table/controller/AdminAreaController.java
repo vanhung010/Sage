@@ -117,4 +117,49 @@ public class AdminAreaController {
             @PathVariable Long id) {
         return adminAreaService.deactivateArea(id);
     }
+
+    @PatchMapping("/{id}/activate")
+    @Operation(
+            summary = "Activate a restaurant area",
+            description = """
+                Reactivates an inactive restaurant area.
+                Tables can be created in or moved into this area again.
+                Existing table statuses are unchanged.
+                Access: ADMIN.
+                """
+    )
+    @ApiResponses({
+            @ApiResponse(
+                    responseCode = "200",
+                    description = "Area is active",
+                    useReturnTypeSchema = true
+            ),
+            @ApiResponse(
+                    responseCode = "400",
+                    description = "Invalid area ID format",
+                    content = @Content(
+                            schema = @Schema(
+                                    implementation = ErrorResponse.class
+                            )
+                    )
+            ),
+            @ApiResponse(
+                    responseCode = "404",
+                    description = "Area not found",
+                    content = @Content(
+                            schema = @Schema(
+                                    implementation = ErrorResponse.class
+                            )
+                    )
+            )
+    })
+    public AdminAreaResponse activateArea(
+            @Parameter(
+                    description = "ID of the area to activate.",
+                    example = "10"
+            )
+            @PathVariable("id") Long id
+    ) {
+        return adminAreaService.activateArea(id);
+    }
 }
