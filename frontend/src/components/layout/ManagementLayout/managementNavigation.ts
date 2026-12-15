@@ -84,7 +84,7 @@ const administration: ManagementNavigationGroup = {
       label: "Tài khoản",
       to: "/admin/accounts",
       icon: Users,
-      enabled: false,
+      enabled: true,
     },
     {
       id: "restaurant",

@@ -1,0 +1,96 @@
+.accounts-page, .accounts-page * { box-sizing: border-box; }
+.accounts-page, .acc-stack, .acc-card, .acc-choices, .acc-heading > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: var(--space-4);
+}
+.accounts-page { gap: var(--space-6); }
+.acc-heading, .acc-line, .acc-detail dl > div, .acc-bar, .acc-action, .acc-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.acc-heading { align-items: flex-start; }
+.acc-heading > div { gap: 8px; }
+.acc-heading h1, .acc-dialog h2 {
+  margin: 0;
+  color: var(--color-text-primary);
+  font: 700 24px/32px var(--font-body);
+}
+.acc-heading p, .acc-dialog p, .acc-card, .acc-line {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+.accounts-page .sage-filter-toolbar__apply { flex: 0 0 auto; }
+.accounts-page .sage-filter-toolbar .sage-form-field { gap: 4px; }
+.accounts-page .sage-filter-toolbar .sage-form-field__label { color: var(--color-text-primary); }
+.accounts-page .sage-filter-toolbar__helper { overflow-wrap: anywhere; }
+.accounts-page .sage-data-table__row, .acc-card { cursor: pointer; }
+.accounts-page .sage-data-table__cell { padding-block: 12px; }
+.accounts-page .sage-data-table__cell:last-child { padding-left: 0; }
+.accounts-page .sage-data-table__text { min-width: 0; }
+.accounts-page .sage-data-table__primary { color: var(--color-text-primary); font-weight: 500; }
+.accounts-page .sage-data-table__secondary { font-size: 14px; line-height: 20px; }
+.acc-action { display: inline-flex; flex-wrap: wrap; }
+.acc-card {
+  padding: 16px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  gap: 12px;
+}
+.acc-card:focus-within { outline: 2px solid var(--color-focus-ring); }
+.acc-line { flex-wrap: wrap; }
+.acc-icon {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  color: var(--color-text-primary);
+  border: 0;
+  background: transparent;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+}
+.acc-dialog {
+  margin: auto;
+  width: min(456px, 100% - 32px);
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: var(--space-6);
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  font: 400 14px/20px var(--font-body);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+.acc-dialog[open] { display: flex; flex-direction: column; gap: 20px; }
+.acc-dialog::backdrop { background: var(--color-overlay); }
+.acc-dialog > *, .acc-dialog .acc-stack > * { flex-shrink: 0; }
+.acc-dialog .sage-form-field--error p, .acc-dialog .acc-error { color: var(--color-error); }
+.acc-dialog .sage-data-table__text span, .acc-card .sage-data-table__text span { white-space: normal; overflow-wrap: anywhere; }
+.acc-dialog .sage-select__dropdown { max-height: 162px; overflow-y: auto; }
+.acc-dialog .sage-filter-toolbar__field { flex: initial; }
+.acc-actions, .acc-detail dl {
+  margin: 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+.acc-actions { justify-content: flex-end; flex-wrap: wrap; }
+.acc-create .acc-actions { margin-top: 4px; }
+.acc-detail { width: min(512px, 100% - 32px); }
+.acc-detail dl { display: grid; gap: 20px; padding-top: 20px; }
+.acc-detail dt { color: var(--color-text-secondary); }
+.acc-detail dd { margin: 0; font-weight: 500; text-align: right; }
+.acc-detail .acc-actions { padding-top: 20px; }
+.acc-lock { margin-right: auto; }
+.acc-role[open] { gap: 16px; width: min(464px, 100% - 32px); }

@@ -97,7 +97,8 @@ public class SecurityConfig {
 
         config.setAllowedOrigins(List.of(
                 "http://localhost:8000",
-                "http://127.0.0.1:8000"
+                "http://127.0.0.1:8000",
+                "http://26.153.240.213:8000"
         ));
 
         config.setAllowedMethods(List.of(

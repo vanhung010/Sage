@@ -24,7 +24,9 @@ import {
 } from "../../pages/admin/Tables/AdminTablesPage";
 
 import { RoleRoute } from "../guards/RoleRoute";
-
+import {
+  AdminAccountsPage,
+} from "../../pages/admin/Accounts/AdminAccountsPage";
 export const adminRoutes: RouteObject[] = [
   {
     path: "/admin",
@@ -116,6 +118,16 @@ export const adminRoutes: RouteObject[] = [
                 ),
               },
             ],
+          },
+          // Quản lý tài khoản
+          {
+            path: "accounts",
+
+            element: <AdminAccountsPage />,
+
+            handle: {
+              breadcrumb: "Tài khoản",
+            },
           },
         ],
       },
