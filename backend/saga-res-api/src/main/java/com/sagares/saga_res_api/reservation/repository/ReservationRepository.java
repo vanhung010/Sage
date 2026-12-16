@@ -265,4 +265,20 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long>,
             @Param("ids") List<Long> ids
     );
 
+    // Khoảng nửa mở [start, end) của ngày nghỉ theo giờ nhà hàng.
+    @Query(value = """
+            SELECT r.id
+            FROM reservation r
+            WHERE r.status IN ('PENDING', 'CONFIRMED', 'ARRIVED')
+              AND r.start_time < :dayEnd
+              AND r.end_time > :dayStart
+              AND r.end_time > :now
+            ORDER BY r.start_time, r.id
+            """, nativeQuery = true)
+    List<Long> findIdsOverlappingClosedDay(
+            @Param("dayStart") Instant dayStart,
+            @Param("dayEnd") Instant dayEnd,
+            @Param("now") Instant now);
+
+
 }
