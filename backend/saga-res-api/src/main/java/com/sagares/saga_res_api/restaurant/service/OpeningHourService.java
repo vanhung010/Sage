@@ -54,28 +54,112 @@ public class OpeningHourService {
     }
 
     @Transactional
-    public AdminOpeningHourResponse updateOpeningHour(Short id, UpdateOpeningHourRequest request) {
-        OpeningHour hour = openingHourRepository.findByIdForUpdate(id)
-                .orElseThrow(() -> new BusinessException(HttpStatus.NOT_FOUND, "OPENING_HOUR_NOT_FOUND",
-                        "Cấu hình giờ mở cửa không tồn tại"));
-        if (request.dayOfWeek() != null && request.dayOfWeek() != toDayOfWeek(hour.getDayOfWeek())) {
-            throw new BusinessException(HttpStatus.BAD_REQUEST, "OPENING_HOUR_DAY_IMMUTABLE",
-                    "Không thể thay đổi ngày trong tuần của cấu hình giờ mở cửa");
+    public AdminOpeningHourResponse updateOpeningHour(
+            Short id,
+            UpdateOpeningHourRequest request
+    ) {
+        // Khóa bản ghi trước khi cập nhật.
+        OpeningHour hour = openingHourRepository
+                .findByIdForUpdate(id)
+                .orElseThrow(() ->
+                        new BusinessException(
+                                HttpStatus.NOT_FOUND,
+                                "OPENING_HOUR_NOT_FOUND",
+                                "Cấu hình giờ mở cửa không tồn tại"
+                        )
+                );
+
+
+        // Không cho phép thay đổi thứ trong tuần
+        // vì day_of_week đồng thời là khóa chính.
+        if (
+                request.dayOfWeek() != null &&
+                        request.dayOfWeek() !=
+                                toDayOfWeek(hour.getDayOfWeek())
+        ) {
+            throw new BusinessException(
+                    HttpStatus.BAD_REQUEST,
+                    "OPENING_HOUR_DAY_IMMUTABLE",
+                    "Không thể thay đổi ngày trong tuần của cấu hình giờ mở cửa"
+            );
         }
-        if (request.dayOfWeek() == null && request.openTime() == null && request.closeTime() == null) {
-            throw new BusinessException(HttpStatus.BAD_REQUEST, "EMPTY_PATCH",
-                    "Ít nhất một trường giờ mở cửa phải được cung cấp");
+
+
+        // Không chấp nhận PATCH rỗng.
+        if (
+                request.openTime() == null &&
+                        request.closeTime() == null &&
+                        request.closed() == null
+        ) {
+            throw new BusinessException(
+                    HttpStatus.BAD_REQUEST,
+                    "EMPTY_PATCH",
+                    "Ít nhất một trường giờ mở cửa phải được cung cấp"
+            );
         }
-        LocalTime openTime = request.openTime() == null ? hour.getOpenTime() : request.openTime();
-        LocalTime closeTime = request.closeTime() == null ? hour.getCloseTime() : request.closeTime();
-        validateTimes(openTime, closeTime);
+
+
+        // Giữ nguyên giờ cũ nếu frontend không gửi.
+        LocalTime openTime =
+                request.openTime() == null
+                        ? hour.getOpenTime()
+                        : request.openTime();
+
+        LocalTime closeTime =
+                request.closeTime() == null
+                        ? hour.getCloseTime()
+                        : request.closeTime();
+
+
+        // Giữ nguyên trạng thái nếu không gửi closed.
+        boolean closed =
+                request.closed() == null
+                        ? hour.isClosed()
+                        : request.closed();
+
+
+        // Khi mở cửa phải có khung giờ hợp lệ.
+        // Khi nghỉ cả ngày vẫn giữ khung giờ cũ.
+        if (
+                !closed ||
+                        request.openTime() != null ||
+                        request.closeTime() != null
+        ) {
+            validateTimes(openTime, closeTime);
+        }
+
+
+        // Cập nhật entity.
+        hour.setClosed(closed);
+
         hour.setOpenTime(openTime);
+
         hour.setCloseTime(closeTime);
+
+
+        // Đồng bộ thay đổi xuống database.
         openingHourRepository.saveAndFlush(hour);
-        List<Long> impactedReservationIds = reservationRepository.findIdsOutsideOpeningHours(
-                id, openTime, closeTime, hour.isClosed());
-        return new AdminOpeningHourResponse(id, toDayOfWeek(id), openTime, closeTime,
-                hour.isClosed(), impactedReservationIds);
+
+
+        // Tìm các đơn đặt bàn bị ảnh hưởng.
+        List<Long> impactedReservationIds =
+                reservationRepository.findIdsOutsideOpeningHours(
+                        id,
+                        openTime,
+                        closeTime,
+                        hour.isClosed()
+                );
+
+
+        // Trả kết quả về frontend.
+        return new AdminOpeningHourResponse(
+                id,
+                toDayOfWeek(id),
+                openTime,
+                closeTime,
+                hour.isClosed(),
+                impactedReservationIds
+        );
     }
 
     private List<OpeningHour> sortedOpeningHours() {

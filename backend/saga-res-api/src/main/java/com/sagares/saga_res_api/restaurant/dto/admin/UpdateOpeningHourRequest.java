@@ -7,15 +7,58 @@ import tools.jackson.databind.annotation.JsonDeserialize;
 import java.time.DayOfWeek;
 import java.time.LocalTime;
 
-@Schema(description = "Partial opening-hour update. At least one field must be supplied; the weekday cannot be changed.")
+@Schema(
+        description = "Cập nhật một phần lịch mở cửa"
+)
 public record UpdateOpeningHourRequest(
-        // Optional for clients echoing the response; the weekday primary key cannot change.
-        @Schema(description = "Optional echoed weekday. If supplied, it must match the weekday identified by the path ID. Numeric ordinals are rejected.", example = "MONDAY", allowableValues = {"MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"}, nullable = true)
-        @JsonDeserialize(using = DayOfWeekDeserializer.class)
+
+        @Schema(
+                description = "Ngày trong tuần",
+                example = "MONDAY",
+                nullable = true
+        )
+        @JsonDeserialize(
+                using = DayOfWeekDeserializer.class
+        )
         DayOfWeek dayOfWeek,
-        @Schema(description = "New local opening time. The resulting opening time must be earlier than the closing time.", example = "09:30:00", type = "string", format = "time", nullable = true)
+
+        @Schema(
+                description = "Giờ mở cửa",
+                example = "09:30:00",
+                type = "string",
+                format = "time",
+                nullable = true
+        )
         LocalTime openTime,
-        @Schema(description = "New local closing time. The resulting closing time must be later than the opening time.", example = "22:30:00", type = "string", format = "time", nullable = true)
-        LocalTime closeTime
+
+        @Schema(
+                description = "Giờ đóng cửa",
+                example = "22:30:00",
+                type = "string",
+                format = "time",
+                nullable = true
+        )
+        LocalTime closeTime,
+
+        @Schema(
+                description = "Trạng thái nghỉ cả ngày",
+                example = "false",
+                nullable = true
+        )
+        Boolean closed
+
 ) {
+        // Giữ tương thích với constructor cũ.
+        public UpdateOpeningHourRequest(
+                DayOfWeek dayOfWeek,
+                LocalTime openTime,
+                LocalTime closeTime
+        ) {
+                this(
+                        dayOfWeek,
+                        openTime,
+                        closeTime,
+                        null
+                );
+        }
 }

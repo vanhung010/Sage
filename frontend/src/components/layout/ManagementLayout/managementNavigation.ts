@@ -91,7 +91,7 @@ const administration: ManagementNavigationGroup = {
       label: "Nhà hàng",
       to: "/admin/restaurant",
       icon: Store,
-      enabled: false,
+      enabled: true,
     },
     {
       id: "settings",

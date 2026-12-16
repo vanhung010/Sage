@@ -23,10 +23,17 @@ import {
   AdminTablesPage,
 } from "../../pages/admin/Tables/AdminTablesPage";
 
-import { RoleRoute } from "../guards/RoleRoute";
+import {AdminAccountsPage,} from "../../pages/admin/Accounts/AdminAccountsPage";
+
 import {
-  AdminAccountsPage,
-} from "../../pages/admin/Accounts/AdminAccountsPage";
+  AdminRestaurantPage,
+} from "../../pages/admin/Restaurant/AdminRestaurantPage";
+
+import {
+  RoleRoute,
+} from "../guards/RoleRoute";
+
+
 export const adminRoutes: RouteObject[] = [
   {
     path: "/admin",
@@ -40,38 +47,65 @@ export const adminRoutes: RouteObject[] = [
         element: <StaffLayout ordersEnabled />,
 
         children: [
+          // Trang mặc định.
           {
             index: true,
-            element: <Navigate to="menu" replace />,
+
+            element: (
+              <Navigate to="menu" replace />
+            ),
           },
 
-          // Món ăn
+
+          // ============================================
+          // QUẢN LÝ MÓN ĂN
+          // ============================================
+
           {
             path: "menu",
+
             element: <AdminDishesPage />,
+
             handle: {
               breadcrumb: "Thực đơn",
             },
           },
 
-          // Danh mục
+
+          // ============================================
+          // QUẢN LÝ DANH MỤC
+          // ============================================
+
           {
             path: "menu/categories",
+
             element: <AdminCategoriesPage />,
+
             handle: {
               breadcrumb: "Thực đơn",
             },
           },
 
-          // Nhãn món
+
+          // ============================================
+          // QUẢN LÝ NHÃN MÓN
+          // ============================================
+
           {
             path: "menu/tags",
+
             element: <AdminTagsPage />,
+
             handle: {
               breadcrumb: "Thực đơn",
             },
           },
-          // Quản lý bàn và khu vực.
+
+
+          // ============================================
+          // QUẢN LÝ BÀN VÀ KHU VỰC
+          // ============================================
+
           {
             path: "tables",
 
@@ -80,12 +114,14 @@ export const adminRoutes: RouteObject[] = [
             },
 
             children: [
+              // Danh sách bàn.
               {
                 index: true,
 
                 element: <AdminTablesPage />,
               },
 
+              // Danh sách khu vực.
               {
                 path: "areas",
 
@@ -94,6 +130,7 @@ export const adminRoutes: RouteObject[] = [
                 ),
               },
 
+              // Thêm bàn.
               {
                 path: "new",
 
@@ -102,6 +139,7 @@ export const adminRoutes: RouteObject[] = [
                 ),
               },
 
+              // Chi tiết bàn.
               {
                 path: ":id",
 
@@ -110,6 +148,7 @@ export const adminRoutes: RouteObject[] = [
                 ),
               },
 
+              // Chỉnh sửa bàn.
               {
                 path: ":id/edit",
 
@@ -119,7 +158,27 @@ export const adminRoutes: RouteObject[] = [
               },
             ],
           },
-          // Quản lý tài khoản
+
+
+          // ============================================
+          // QUẢN LÝ NHÀ HÀNG
+          // ============================================
+
+          {
+            path: "restaurant",
+
+            element: <AdminRestaurantPage />,
+
+            handle: {
+              breadcrumb: "Nhà hàng",
+            },
+          },
+
+
+          // ============================================
+          // QUẢN LÝ TÀI KHOẢN
+          // ============================================
+
           {
             path: "accounts",
 

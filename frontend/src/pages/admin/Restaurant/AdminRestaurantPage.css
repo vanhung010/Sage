@@ -1,0 +1,888 @@
+/* ======================================================
+   1. CẤU HÌNH CHUNG
+====================================================== */
+
+.rst-page,
+.rst-page * {
+  box-sizing: border-box;
+}
+
+.rst-page {
+  --rst-gap: var(--space-6);
+  --rst-line: 1px solid var(--color-border);
+
+  display: flex;
+  flex-direction: column;
+
+  gap: var(--rst-gap);
+
+  overflow-wrap: anywhere;
+
+  min-width: 0;
+}
+
+.rst-page :where(h1, h2, p, form) {
+  margin: 0;
+}
+
+.rst-page :where(h1, h2) {
+  font: 700 24px/32px var(--font-body);
+}
+
+.rst-page :where(strong) {
+  font-weight: 500;
+}
+
+.rst-page :where(small) {
+  font: 500 12px/16px var(--font-body);
+}
+
+.rst-page svg {
+  flex-shrink: 0;
+}
+
+.rst-mobile,
+.rst-small,
+.rst-cards {
+  display: none;
+}
+
+
+/* ======================================================
+   2. HEADER TRANG
+====================================================== */
+
+.rst-header,
+.rst-between,
+.rst-impact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+.rst-header p,
+.rst-sub,
+.rst-links a,
+.rst-story p,
+.rst-date time,
+.rst-contacts small,
+.rst-week .rst-cards p,
+.rst-empty p {
+  color: var(--color-text-secondary);
+}
+
+.rst-header p {
+  margin-top: 8px;
+}
+
+
+/* ======================================================
+   3. THANH ĐIỀU HƯỚNG TAB
+====================================================== */
+
+.rst-tabs {
+  display: flex;
+
+  gap: 12px;
+
+  border-bottom: var(--rst-line);
+}
+
+.rst-tabs a {
+  position: relative;
+
+  padding: 0 16px;
+
+  color: var(--color-text-secondary);
+
+  font-weight: 500;
+  line-height: 44px;
+
+  text-decoration: none;
+}
+
+.rst-tabs a:is(:hover, [aria-current]),
+.rst-links a:hover strong {
+  color: var(--color-primary);
+}
+
+.rst-tabs a[aria-current]::after {
+  position: absolute;
+
+  content: "";
+
+  inset: auto 16px 0;
+
+  height: 2px;
+
+  background: currentColor;
+}
+
+.rst-page :where(button, a):focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+
+  outline-offset: 2px;
+}
+
+
+/* ======================================================
+   4. CARD DÙNG CHUNG
+====================================================== */
+
+.rst-card {
+  min-width: 0;
+
+  background: var(--color-surface);
+
+  border: var(--rst-line);
+
+  border-radius: var(--radius-card);
+
+  padding: var(--rst-gap);
+}
+
+
+/* ======================================================
+   5. BỐ CỤC THÔNG TIN CHUNG
+====================================================== */
+
+.rst-profile,
+.rst-edit-grid {
+  display: grid;
+
+  gap: var(--rst-gap);
+
+  grid-template-columns:
+    minmax(0, 656fr)
+    minmax(0, 456fr);
+
+  align-items: start;
+}
+
+.rst-stack,
+.rst-edit,
+.rst-side {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 20px;
+}
+
+.rst-side,
+.rst-edit {
+  gap: var(--rst-gap);
+}
+
+
+/* ======================================================
+   6. CARD GIỚI THIỆU NHÀ HÀNG
+====================================================== */
+
+.rst-story {
+  padding: 0;
+}
+
+.rst-story img {
+  display: block;
+
+  object-fit: cover;
+
+  width: 100%;
+
+  aspect-ratio: 656 / 340;
+
+  border-radius: var(--radius-card);
+}
+
+.rst-story > div {
+  padding: var(--rst-gap);
+}
+
+.rst-story small {
+  display: block;
+
+  color: var(--color-primary);
+}
+
+.rst-story h2 {
+  font:
+    600 36px/44px
+    "Playfair Display",
+    Georgia,
+    serif;
+
+  margin: 12px 0;
+}
+
+.rst-story p,
+.rst-reason {
+  white-space: pre-wrap;
+}
+
+.rst-story p,
+.rst-contacts > div,
+.rst-reason,
+.rst-clock {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+
+/* ======================================================
+   7. THÔNG TIN LIÊN HỆ
+====================================================== */
+
+.rst-contacts > div,
+.rst-links a,
+.rst-date,
+.rst-clock,
+.rst-warning {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+}
+
+.rst-contacts > div {
+  padding: 20px 0;
+}
+
+.rst-contacts > div + div,
+.rst-links a + a {
+  border-top: var(--rst-line);
+}
+
+.rst-contacts > div:last-child,
+.rst-links a:last-child {
+  padding-bottom: 0;
+}
+
+.rst-contacts small,
+.rst-links strong,
+.rst-date strong {
+  display: block;
+
+  margin-bottom: 4px;
+}
+
+.rst-circle,
+.rst-date > div:first-child {
+  display: grid;
+
+  flex-shrink: 0;
+
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+
+  border-radius: 50%;
+
+  background-color: var(--color-primary-light);
+}
+
+
+/* ======================================================
+   8. LỊCH HOẠT ĐỘNG
+====================================================== */
+
+.rst-links a {
+  padding: 16px 0;
+
+  gap: 12px;
+
+  text-decoration: none;
+}
+
+.rst-links strong,
+.rst-links svg {
+  color: var(--color-text-primary);
+}
+
+.rst-links svg:last-child {
+  margin-left: auto;
+}
+
+
+/* ======================================================
+   9. FORM CHỈNH SỬA THÔNG TIN
+====================================================== */
+
+.rst-edit-grid {
+  grid-template-columns: repeat(
+    2,
+    minmax(0, 1fr)
+  );
+
+  align-items: stretch;
+}
+
+.rst-edit .sage-textarea {
+  height: 124px;
+
+  resize: vertical;
+}
+
+.rst-actions,
+.rst-tools {
+  display: flex;
+
+  justify-content: flex-end;
+
+  gap: 12px;
+}
+
+.rst-actions,
+.rst-dialog .app-feedback-modal__actions {
+  border-top: var(--rst-line);
+
+  padding-top: 16px;
+}
+
+.rst-page .rst-error,
+.rst-page [role="alert"].rst-error {
+  color: var(--color-error);
+}
+
+.rst-sub {
+  margin: 6px 0 20px;
+}
+
+
+/* ======================================================
+   10. DATATABLE
+====================================================== */
+
+.rst-page .sage-data-table {
+  border: 0;
+
+  border-radius: 8px;
+}
+
+.rst-page .sage-data-table__header-cell {
+  height: 44px;
+
+  border: none;
+}
+
+.rst-page .sage-data-table__cell {
+  height: 68px;
+
+  padding-block: 12px;
+}
+
+
+/* ======================================================
+   11. BẢNG GIỜ MỞ CỬA
+====================================================== */
+
+.rst-week .sage-data-table__cell:last-child {
+  padding-left: 0;
+}
+
+.rst-clock {
+  gap: 8px;
+}
+
+
+/* ======================================================
+   12. BẢNG NGÀY NGHỈ ĐẶC BIỆT
+====================================================== */
+
+.rst-holidays .sage-data-table__cell {
+  height: 92px;
+}
+
+.rst-holidays .sage-data-table__cell:first-child {
+  padding-left: 0;
+}
+
+.rst-holidays .sage-data-table__row:last-child td {
+  border-bottom: var(--rst-line);
+}
+
+.rst-date > div:first-child {
+  border-radius: var(--radius-control);
+
+  width: 56px;
+  height: 60px;
+
+  padding-block: 6px;
+
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+
+  background: var(--color-primary-light);
+
+  color: var(--color-primary);
+}
+
+.rst-date b {
+  font-size: 24px;
+
+  line-height: 32px;
+}
+
+.rst-tools {
+  gap: 6px;
+}
+
+.rst-tools .rst-delete {
+  color: var(--color-error);
+}
+
+
+/* ======================================================
+   13. TRẠNG THÁI DANH SÁCH TRỐNG
+====================================================== */
+
+.rst-empty {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 340px;
+
+  text-align: center;
+
+  gap: 16px;
+}
+
+.rst-empty .rst-circle {
+  width: 64px;
+  height: 64px;
+}
+
+
+/* ======================================================
+   14. TRẠNG THÁI LOADING
+====================================================== */
+
+.rst-loading {
+  display: grid;
+
+  gap: 20px;
+}
+
+.rst-loading div {
+  height: 20px;
+
+  background: var(--color-surface-alt);
+
+  border-radius: 8px;
+}
+
+.rst-loading div:first-child {
+  height: 220px;
+}
+
+.rst-loading div:last-child {
+  width: 65%;
+}
+
+
+/* ======================================================
+   15. MODAL DÙNG CHUNG
+====================================================== */
+
+.rst-page .rst-dialog {
+  width: min(512px, 100% - 32px);
+}
+
+.rst-dialog .app-feedback-modal__header,
+.rst-menu .app-feedback-modal__header {
+  display: none;
+}
+
+.rst-dialog .app-feedback-modal__content,
+.rst-dialog .app-feedback-modal__form {
+  gap: 20px;
+}
+
+.rst-dialog .app-feedback-modal__description {
+  font-size: 14px;
+
+  line-height: 20px;
+
+  white-space: normal;
+}
+
+.rst-dialog .sage-textarea {
+  height: 100px;
+}
+
+.rst-dialog .rst-weekday {
+  padding-top: 4px;
+}
+
+
+/* ======================================================
+   16. MODAL CHỈNH SỬA GIỜ MỞ CỬA
+====================================================== */
+
+.rst-time-box {
+  border: var(--rst-line);
+
+  padding: 16px;
+
+  border-radius: var(--radius-card);
+
+  color: var(--color-text-primary);
+
+  display: grid;
+
+  gap: 16px;
+}
+
+.rst-times {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.rst-times :is(
+  .sage-form-field,
+  .sage-input,
+  input
+) {
+  min-width: 0;
+}
+
+.rst-times .sage-input {
+  padding-inline: 10px;
+}
+
+
+/* ======================================================
+   17. MODAL CẢNH BÁO ĐƠN BỊ ẢNH HƯỞNG
+====================================================== */
+
+.rst-warning {
+  background: var(--color-warning-bg);
+
+  color: var(--color-warning);
+
+  padding: 16px;
+
+  border-radius: var(--radius-control);
+
+  border: 1px solid var(--color-warning-icon);
+}
+
+.rst-impact-row {
+  text-decoration: none;
+
+  padding: 16px 0;
+
+  color: var(--color-primary);
+}
+
+.rst-impact-row strong {
+  color: var(--color-text-primary);
+}
+
+.rst-impact-row + .rst-impact-row {
+  border-top: var(--rst-line);
+}
+
+.rst-impact-row:hover {
+  text-decoration: underline;
+}
+
+.rst-review {
+  align-self: flex-start;
+}
+
+
+/* ======================================================
+   18. RESPONSIVE TABLET
+====================================================== */
+
+@media (min-width: 768px) and (max-width: 1100px) {
+
+  .rst-profile,
+  .rst-edit-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rst-side {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .rst-story img {
+    max-height: 310px;
+  }
+}
+
+
+/* ======================================================
+   19. CHUYỂN DATATABLE THÀNH CARD
+====================================================== */
+
+@media (max-width: 1120px) {
+
+  .rst-grid-table {
+    display: none;
+  }
+
+  .rst-cards {
+    display: grid;
+
+    gap: 12px;
+  }
+
+  .rst-week .rst-cards {
+    gap: 0;
+  }
+
+  .rst-week .rst-between {
+    min-height: 84px;
+  }
+
+  .rst-week .rst-between + .rst-between {
+    border-top: var(--rst-line);
+  }
+
+  .rst-week .rst-between p {
+    margin-top: 4px;
+  }
+
+  .rst-holidays {
+    padding: 0;
+
+    border: 0;
+
+    background: none;
+  }
+
+  .rst-holidays .rst-card {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+  }
+}
+
+
+/* ======================================================
+   20. RESPONSIVE MOBILE
+====================================================== */
+
+@media (max-width: 767px) {
+
+  /* Chỉ thay đổi layout tại trang Nhà hàng. */
+
+  .staff-layout:has(.rst-page) > .staff-sidebar,
+  .staff-layout__workspace:has(.rst-page) > .staff-header {
+    display: none;
+  }
+
+  .staff-layout__workspace:has(.rst-page) {
+    margin-left: 0;
+  }
+
+  .staff-layout__content:has(.rst-page) {
+    padding: 0 20px 24px;
+  }
+
+  .rst-page {
+    --rst-gap: 16px;
+  }
+
+
+  /* HEADER MOBILE */
+
+  .rst-mobile {
+    background: var(--color-surface);
+
+    margin: 0 -20px 8px;
+
+    padding: 0 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    height: 64px;
+
+    border-bottom: var(--rst-line);
+  }
+
+  .rst-mobile img {
+    display: block;
+  }
+
+  .rst-mobile > button {
+    display: grid;
+
+    place-items: center;
+
+    background: none;
+
+    color: inherit;
+
+    border: none;
+
+    height: 44px;
+    width: 44px;
+
+    cursor: pointer;
+  }
+
+
+  /* MENU MOBILE */
+
+  .rst-menu .staff-sidebar {
+    position: static;
+
+    width: 100%;
+    height: auto;
+    max-height: none;
+
+    text-align: left;
+
+    border: none;
+
+    white-space: normal;
+  }
+
+  .rst-menu .staff-sidebar__brand {
+    display: none;
+  }
+
+  .rst-menu .staff-sidebar__section-label,
+  .rst-menu .staff-sidebar__item-label {
+    display: block;
+  }
+
+  .rst-menu .staff-sidebar__item {
+    justify-content: flex-start;
+  }
+
+  .rst-menu .staff-sidebar__navigation {
+    overflow: visible;
+  }
+
+  .rst-menu .staff-sidebar__item-label {
+    font-size: 14px;
+  }
+
+
+  /* THÔNG TIN NHÀ HÀNG */
+
+  .rst-profile,
+  .rst-edit-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rst-edit .sage-textarea {
+    height: 200px;
+  }
+
+  .rst-story img {
+    aspect-ratio: 350 / 190;
+  }
+
+  .rst-story p {
+    font-size: 14px;
+
+    line-height: 20px;
+  }
+
+
+  /* TAB MOBILE */
+
+  .rst-wide {
+    display: none;
+  }
+
+  .rst-small {
+    display: inline;
+  }
+
+  .rst-tabs {
+    gap: 0;
+
+    justify-content: space-between;
+  }
+
+  .rst-tabs a {
+    padding: 0 10px;
+  }
+
+  .rst-tabs a[aria-current]::after {
+    inset-inline: 10px;
+  }
+
+
+  /* MODAL MOBILE */
+
+  .rst-dialog .app-feedback-modal__actions {
+    flex-direction: row;
+
+    flex-wrap: wrap;
+
+    justify-content: flex-end;
+  }
+
+  .rst-dialog .app-feedback-modal__actions > button {
+    width: auto;
+
+    order: initial;
+  }
+
+  .rst-time-box {
+    padding: 12px;
+  }
+
+  .rst-impact-row {
+    flex-wrap: wrap;
+
+    gap: 6px;
+  }
+
+  .rst-page .rst-dialog {
+    width: calc(100% - 40px);
+
+    padding: 16px;
+  }
+}
+
+
+/* ======================================================
+   21. MOBILE MÀN HÌNH NHỎ
+====================================================== */
+
+@media (max-width: 374px) {
+
+  .rst-tabs a {
+    padding-inline: 5px;
+
+    font-size: 13px;
+  }
+
+  .rst-header h1 {
+    font-size: 21px;
+  }
+
+  .rst-header .sage-button {
+    padding-inline: 10px;
+  }
+
+  .rst-times {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
