@@ -98,7 +98,7 @@ const administration: ManagementNavigationGroup = {
       label: "Cấu hình",
       to: "/admin/settings",
       icon: Settings,
-      enabled: false,
+      enabled: true,
     },
   ],
 };

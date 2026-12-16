@@ -49,8 +49,7 @@ public class ReservationAutoStatusTransaction {
 
         var settings = settingsService.loadStaffOperationSettings();
         Instant now = clock.instant();
-        Instant deadline = reservation.getStartTime()
-                .minus(settings.pendingAutoCancelHours(), ChronoUnit.MINUTES);
+        Instant deadline = reservation.getStartTime().minus(settings.pendingAutoCancelHours(), ChronoUnit.HOURS);
 
         // Đơn có thể vừa được đổi lịch sang giờ muộn hơn.
         if (now.isBefore(deadline)) {

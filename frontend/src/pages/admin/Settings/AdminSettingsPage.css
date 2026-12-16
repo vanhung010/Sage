@@ -1,0 +1,269 @@
+/* ==========================================
+   1. LAYOUT CHUNG
+========================================== */
+
+.cfg.rst-page {
+  gap: 20px;
+}
+
+.cfg .rst-header {
+  align-items: flex-start;
+}
+
+.cfg-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    384px;
+
+  gap: 24px;
+
+  align-items: start;
+}
+
+.cfg-description {
+  margin: 4px 0 16px;
+}
+
+
+/* ==========================================
+   2. DÒNG CẤU HÌNH
+========================================== */
+
+.cfg-row,
+.cfg-value,
+.cfg-preview dl div {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 8px;
+}
+
+.cfg-row {
+  min-height: 87px;
+
+  padding: 12px 0;
+
+  border-top: var(--rst-line);
+}
+
+.cfg-row label,
+.cfg-preview dd {
+  font-weight: 500;
+}
+
+.cfg-row .rst-sub {
+  margin: 0;
+}
+
+.cfg-row p.rst-sub,
+.cfg-row p.rst-error,
+.cfg-preview h2 + p {
+  margin-top: 4px;
+}
+
+
+/* ==========================================
+   3. GIÁ TRỊ VÀ INPUT
+========================================== */
+
+.cfg-value {
+  flex: none;
+
+  white-space: nowrap;
+}
+
+.cfg-value strong,
+.cfg-hours strong {
+  font-size: 16px;
+}
+
+.cfg-value .sage-input {
+  width: 96px;
+}
+
+.cfg-value input {
+  text-align: right;
+}
+
+
+/* ==========================================
+   4. CỘT BÊN PHẢI
+========================================== */
+
+.cfg-side,
+.cfg-preview,
+.cfg-hours,
+.cfg-preview dl {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 12px;
+
+  min-width: 0;
+}
+
+.cfg-side {
+  gap: 16px;
+}
+
+
+/* ==========================================
+   5. XEM TRƯỚC CẤU HÌNH
+========================================== */
+
+.cfg-preview > strong {
+  color: var(--color-primary);
+
+  font:
+    600
+    12px / 16px
+    var(--font-body);
+}
+
+.cfg-side p {
+  color: var(--color-text-secondary);
+}
+
+.cfg-preview dl {
+  border-top: var(--rst-line);
+
+  padding-top: 12px;
+
+  margin: 0;
+}
+
+.cfg-preview dd {
+  margin: 0;
+
+  text-align: right;
+}
+
+.cfg-preview dl div:last-child {
+  background: var(--color-success-bg);
+
+  color: var(--color-secondary);
+
+  padding: 12px;
+
+  border-radius: 8px;
+}
+
+
+/* ==========================================
+   6. LIÊN KẾT SANG NHÀ HÀNG
+========================================== */
+
+.cfg-hours {
+  align-items: flex-start;
+
+  gap: 8px;
+
+  padding: 20px;
+}
+
+.cfg-hours a {
+  text-decoration: none;
+
+  margin-top: 8px;
+}
+
+
+/* ==========================================
+   7. NÚT THAO TÁC
+========================================== */
+
+.cfg-side .rst-tools {
+  gap: 12px;
+}
+
+
+/* ==========================================
+   8. THÔNG BÁO LỖI
+========================================== */
+
+.cfg-side .cfg-failure {
+  background: var(--color-error-bg);
+
+  color: var(--color-error);
+
+  border-radius: 8px;
+
+  padding: 12px;
+}
+
+
+/* ==========================================
+   9. MODAL XÁC NHẬN
+========================================== */
+
+.cfg-line {
+  display: block;
+}
+
+
+/* ==========================================
+   10. TABLET
+========================================== */
+
+@media (max-width: 1120px) {
+  .cfg-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+
+    gap: 16px;
+  }
+}
+
+
+/* ==========================================
+   11. MOBILE
+========================================== */
+
+@media (max-width: 767px) {
+  .cfg.rst-page {
+    gap: 16px;
+  }
+
+  .cfg .rst-header {
+    align-items: center;
+  }
+
+  .cfg-row {
+    min-height: 109px;
+  }
+
+  .cfg-row p {
+    font-size: 12px;
+
+    line-height: 18px;
+  }
+
+  .cfg-value .sage-input {
+    width: 76px;
+  }
+
+  .cfg-hours {
+    padding: 16px;
+  }
+}
+
+
+/* ==========================================
+   12. MOBILE MÀN HÌNH NHỎ
+========================================== */
+
+@media (max-width: 374px) {
+  .cfg-row {
+    flex-wrap: wrap;
+  }
+
+  .cfg-value {
+    margin-left: auto;
+  }
+}

@@ -33,6 +33,9 @@ import {
   RoleRoute,
 } from "../guards/RoleRoute";
 
+import {
+  AdminSettingsPage,
+} from "../../pages/admin/Settings/AdminSettingsPage";
 
 export const adminRoutes: RouteObject[] = [
   {
@@ -186,6 +189,19 @@ export const adminRoutes: RouteObject[] = [
 
             handle: {
               breadcrumb: "Tài khoản",
+            },
+          },
+                    // ============================================
+          // CẤU HÌNH NGHIỆP VỤ
+          // ============================================
+
+          {
+            path: "settings",
+
+            element: <AdminSettingsPage />,
+
+            handle: {
+              breadcrumb: "Cấu hình",
             },
           },
         ],

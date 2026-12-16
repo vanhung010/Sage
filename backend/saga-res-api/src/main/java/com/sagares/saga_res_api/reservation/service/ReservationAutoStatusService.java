@@ -32,7 +32,7 @@ public class ReservationAutoStatusService {
         Instant now = clock.instant();
 
         process(ReservationStatus.PENDING,
-                now.plus(settings.pendingAutoCancelHours(), ChronoUnit.MINUTES),
+                now.plus(settings.pendingAutoCancelHours(), ChronoUnit.HOURS),
                 transaction::rejectExpiredPending);
 
         process(ReservationStatus.CONFIRMED,

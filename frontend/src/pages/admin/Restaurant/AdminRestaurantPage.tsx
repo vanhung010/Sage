@@ -24,7 +24,7 @@ const tabs = [
   ["holidays", "Ngày nghỉ đặc biệt", "Ngày nghỉ"],
 ] as const;
 
-function MobileNavigation() {
+export function MobileNavigation() {
   const { logout } = useAuth();
 
   const navigate = useNavigate();
